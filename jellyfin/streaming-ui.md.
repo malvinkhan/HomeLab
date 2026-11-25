@@ -1,0 +1,30 @@
+# Jellyfin streaming-style UI
+
+Jellyfin 12.4 on the MediaServer (Debian/Docker), set up to look and behave like a streaming service.
+
+## Plugins
+| Plugin | Version | Purpose |
+|---|---|---|
+| File Transformation | 3.0.3.0 | Required by the web UI plugins |
+| Home Screen Sections | 3.0.4.0 | Netflix-style home rows |
+| Media Bar Enhanced | 3.12.0.0 | Featured slideshow, trailer backdrops |
+| Jellyfin Enhanced | 12.17.0.0 | Seerr search/requests, extras |
+| Intro Skipper | 12.0.8.0 | Skip-intro buttons |
+
+## Plugin repositories
+- IAmParadox27: `https://www.iamparadox.dev/jellyfin/plugins/manifest.json`
+- CodeDevMLH: `https://raw.githubusercontent.com/CodeDevMLH/jellyfin-plugin-manifest/refs/heads/main/manifest.json`
+- Intro Skipper: `https://intro-skipper.org/manifest.json`
+- Jellyfin Enhanced: `https://raw.githubusercontent.com/n00bcodr/jellyfin-plugins/main/manifest.json`
+
+## Seerr
+Connected through Jellyfin Enhanced (Seerr tab), so requests can be made from Jellyfin search.
+
+## Notes
+- Custom CSS lives under Dashboard > Branding in Jellyfin 12.
+- Use the unified Jellyfin Enhanced manifest, not the older 10.11 one.
+- Media Bar and Media Bar Enhanced conflict; run only one.
+- KefinTweaks skipped: its docs only list Jellyfin 10.10.7 or earlier.
+
+## To do
+Fanart, TMDb Box Sets, hover trailer preview, splash image, config backup.
