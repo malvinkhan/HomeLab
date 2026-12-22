@@ -20,5 +20,3 @@ Set the Samba password and restart:
 
 Test: `smbclient //localhost/KhanShare -U <user>` and `sudo smbstatus`.
 Connect: `smb://<address>/KhanShare` as a registered user.
-
-git add . && git commit -m "Add Samba file share notes" && git push
