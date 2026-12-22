@@ -2,6 +2,14 @@
 
 Newest entries first.
 
+## 2026-12-22
+
+- Added: Samba file share on the MediaServer (`KhanShare`, `/srv/share`) for file drop and access from phones and laptops, over LAN or Tailscale.
+- Notes: private share (named user only, no guest), not exposed to the internet. Remote access is Tailscale only.
+- Lesson: iOS Files shows Read-Only at the server's share list. Connect to the full `smb://<address>/KhanShare` path, and eject and reconnect after any fix.
+- Lesson: if the share looks broken, check that the `path =` folder exists (`testparm -s`) and test with `smbclient //localhost/KhanShare -U <user>`.
+- Next: DHCP reservation, backups, move the share to the NAS.
+
 ## 2026-10-04
 - **Changed:** moved n8n from the Nebula PC to the MediaServer, so workflows now run 24/7. Schedules, Telegram triggers and notifications no longer depend on the Nebula PC being on.
 - **Changed:** Ollama stays on the Nebula PC because it needs the GPU. n8n on the MediaServer now reaches it over Tailscale, using the Nebula PC's Tailscale address instead of a local address. Ollama is only reachable over Tailscale, not exposed publicly.
