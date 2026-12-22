@@ -136,7 +136,23 @@ flowchart LR
   I --> J["Telegram confirmation"]
   K["Daily 8am check"] --> L["Message: coverage ending in 30 days"]
 ```
+## File share (KhanShare)
 
+The MediaServer shares `/srv/share` over Samba so phones and laptops can drop and open files, over the home network or Tailscale.
+
+```mermaid
+flowchart TB
+  DEV["Your devices<br>iPhone, laptop, PC"]
+  WIFI["Home Wi-Fi<br>local IP"]
+  TS["Tailscale<br>remote access"]
+  subgraph MS["MediaServer (Debian)"]
+    SMB["Samba (smbd)<br>named user only"]
+    SH["/srv/share<br>KhanShare folder"]
+  end
+  DEV --> WIFI --> SMB
+  DEV --> TS --> SMB
+  SMB --> SH
+```
 ## Current status and roadmap
 
 - [ ] Assemble NAS server hardware (Topton N5105 build)
