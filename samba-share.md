@@ -1,5 +1,14 @@
 # Samba file share
 
+Media share, added to /etc/samba/smb.conf:
+    [Media]
+       path = /home/mediaserver/media
+       browseable = yes
+       read only = yes
+       valid users = <user>
+
+Media is read-only by default so Sonarr and Radarr are not disturbed.
+
 Install and create the folder:
     sudo apt install -y samba
     sudo mkdir -p /srv/share
