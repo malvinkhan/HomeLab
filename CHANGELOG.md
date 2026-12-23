@@ -2,6 +2,9 @@
 
 Newest entries first.
 
+- Added: second Samba share `Media` for the media library (`/home/mediaserver/media`: `movies`, `tv`, `downloads`). Read-only by default so Sonarr and Radarr are not disturbed. Movies play directly in VLC or Infuse with no transcoding; Jellyfin stays the main way to watch.
+- Lesson: `docker inspect <container> --format '{{range .Mounts}}{{.Source}} -> {{.Destination}}{{"\n"}}{{end}}'` shows the real host path for a container mount, which is what Samba needs. `testparm -s` hides default settings, so `read only = yes` doesn't show.
+
 ## 2026-12-22
 
 - Added: Samba file share on the MediaServer (`KhanShare`, `/srv/share`) for file drop and access from phones and laptops, over LAN or Tailscale.
